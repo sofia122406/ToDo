@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Scaffold
@@ -36,11 +38,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             LyceumCourseTheme {
                 Todo()
-
             }
         }
     }
 }
+
 @Composable
 fun Todo() {
     var text by remember { mutableStateOf("") }
@@ -76,26 +78,29 @@ fun Todo() {
             Text("задач пока нет")
         }
 
-        tasks.forEachIndexed { index, task ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        LazyColumn {
+            items(tasks.size) { index ->
+                val task = tasks[index]
+                Row(verticalAlignment = Alignment.CenterVertically) {
 
-                Checkbox(
-                    checked = checked[index],
-                    onCheckedChange = { checked[index] = it }
-                )
+                    Checkbox(
+                        checked = checked[index],
+                        onCheckedChange = { checked[index] = it }
+                    )
 
-                Text(task)
+                    Text(task, modifier = Modifier.weight(1f))
 
-                Button(onClick = {
-                    val id = ids[index]
-                    val pos = ids.indexOf(id)
-                    tasks.removeAt(pos)
-                    checked.removeAt(pos)
-                    ids.removeAt(pos)
-                }) {
-                    Text("Удалить")
+                    Button(onClick = {
+                        val id = ids[index]
+                        val pos = ids.indexOf(id)
+                        tasks.removeAt(pos)
+                        checked.removeAt(pos)
+                        ids.removeAt(pos)
+                    }) {
+                        Text("Удалить")
+                    }
                 }
             }
         }
     }
-}
+}he
